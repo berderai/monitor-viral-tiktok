@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONITOR VIRAL TIKTOK — 30-Video Baseline &amp; Delta 1 Jam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --tt-grad: linear-gradient(135deg, #0f172a 0%, #fe2c55 58%, #25f4ee 100%);
+      --tt-bar: linear-gradient(90deg, #25f4ee 0%, #0f172a 35%, #fe2c55 75%, #ff6b81 100%);
+      --tt-accent: #fe2c55;
+      --tt-cyan: #06b6d4;
+      --card: rgba(255, 255, 255, 0.95);
+      --border: rgba(226, 232, 240, 0.94);
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Jost', 'Segoe UI', system-ui, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.45;
+      background-color: #f4f7fa;
+      background-image:
+        radial-gradient(circle at 8% 10%, rgba(37, 244, 238, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 92% 14%, rgba(254, 44, 85, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 86% 88%, rgba(254, 44, 85, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 14% 85%, rgba(15, 23, 42, 0.06) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+    .tt-top-strip {
+      height: 5px;
+      width: 100%;
+      background: var(--tt-bar);
+    }
+    .container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 2px 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      min-width: 280px;
+    }
+    .tt-logo-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: -3px -2px 0 rgba(37, 244, 238, 0.75), 3px 2px 0 rgba(254, 44, 85, 0.8), 0 10px 24px rgba(15, 23, 42, 0.22);
+    }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+      color: #0f172a;
+    }
+    .tag-filter {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #be123c;
+      background: #ffe4e6;
+      border: 1px solid #fecdd3;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+    .brand-sub {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-live {
+      background: linear-gradient(135deg, rgba(254, 44, 85, 0.12) 0%, rgba(239, 68, 68, 0.22) 100%);
+      border: 1.5px solid rgba(254, 44, 85, 0.42);
+      color: #be123c;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 4px 14px rgba(254, 44, 85, 0.12);
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fe2c55;
+      box-shadow: 0 0 10px rgba(254, 44, 85, 0.85);
+      animation: livePulse 1.5s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(254, 44, 85, 0.65); }
+      50% { transform: scale(1.24); box-shadow: 0 0 0 8px rgba(254, 44, 85, 0); }
+    }
+    .btn-refresh {
+      background: var(--card);
+      color: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .btn-refresh:hover {
+      border-color: var(--tt-accent);
+      transform: translateY(-1px);
+    }
+    .btn-refresh:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+    /* KPI Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .card.card-featured::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--tt-bar);
+    }
+    .card-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .card-val {
+      margin-top: 6px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.2px;
+    }
+    .card-val.tt-gradient-text {
+      background: linear-gradient(90deg, #0f172a 0%, #fe2c55 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card-sub {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Controls */
+    .controls {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      flex: 1;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 360px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    input[type="search"], input[type="password"], select {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    input[type="search"] { width: 100%; padding-left: 34px; }
+    input[type="search"]:focus, input[type="password"]:focus, select:focus {
+      border-color: var(--tt-accent);
+      background: #ffffff;
+    }
+    .count-info { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+    /* Table */
+    .table-wrap {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    thead th {
+      background: #0f172a;
+      color: #f8fafc;
+      text-align: left;
+      padding: 13px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+    }
+    tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    tbody tr.row-enter { animation: rowFadeSlide 0.25s ease-out both; }
+    @keyframes rowFadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    tbody tr:hover { background: rgba(254, 44, 85, 0.04); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .viral-cell { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .fire-badge { display: inline-flex; width: 30px; height: 30px; flex-shrink: 0; }
+    .fire-badge svg { width: 30px; height: 30px; display: block; }
+    .flame-outer { transform-origin: 18px 32px; animation: roarOuter 0.8s ease-in-out infinite; }
+    .flame-mid { transform-origin: 18px 31px; animation: roarMid 0.65s ease-in-out infinite; }
+    @keyframes roarOuter {
+      0%, 100% { transform: scale(1, 1); }
+      50% { transform: scale(1.06, 1.12); }
+    }
+    @keyframes roarMid {
+      0%, 100% { transform: scale(1, 1); }
+      50% { transform: scale(0.95, 1.14); }
+    }
+
+    .rank-num { font-weight: 700; color: #64748b; width: 44px; text-align: center; }
+    .user-name { font-weight: 700; color: #0f172a; font-size: 14px; white-space: nowrap; }
+    .fol-sub { margin-top: 2px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+    .viral-badge {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 13px;
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tier-1 { background: linear-gradient(135deg, #be123c 0%, #fe2c55 100%); }
+    .tier-2 { background: linear-gradient(135deg, #fe2c55 0%, #f97316 100%); }
+    .tier-3 { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); }
+
+    .delta-pos {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .delta-flat { color: #94a3b8; font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+
+    .outlier-hot {
+      display: inline-block;
+      background: #ecfeff;
+      color: #0e7490;
+      border: 1px solid #a5f3fc;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .outlier-norm { color: #475569; font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+
+    .caption-cell {
+      min-width: 220px;
+      max-width: 340px;
+      color: #1e293b;
+      font-size: 13px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .nowrap { white-space: nowrap; color: #334155; }
+    .num-cell { font-weight: 700; white-space: nowrap; color: #0f172a; }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .link-btn:hover { border-color: var(--tt-accent); color: var(--tt-accent); background: #fff1f2; }
+
+    .thumb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f0fdfa;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .thumb-btn:hover { background: #ccfbf1; border-color: #14b8a6; }
+
+    .state-box { text-align: center; padding: 46px 20px; color: var(--muted); font-size: 14px; }
+    .footer-note {
+      padding: 12px 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: rgba(248, 250, 252, 0.85);
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-overlay.open { display: flex; }
+    .auth-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 28px 26px;
+      max-width: 390px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+      text-align: center;
+    }
+    .auth-card h2 { margin: 12px 0 6px; font-size: 20px; font-weight: 800; }
+    .auth-card p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+    .auth-card input[type="password"] { width: 100%; padding: 11px 14px; font-size: 14px; }
+    .auth-btn {
+      margin-top: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auth-err { margin-top: 10px; font-size: 12.5px; font-weight: 600; color: #dc2626; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="tt-top-strip"></div>
+
+  <div id="authOverlay" class="auth-overlay" aria-hidden="true">
+    <form id="authForm" class="auth-card">
+      <div class="tt-logo-box" style="margin:0 auto;" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h2>Akses Terbatas</h2>
+      <p>Masukkan password untuk melihat laporan MONITOR VIRAL TIKTOK.</p>
+      <input id="authInput" type="password" placeholder="Masukkan password..." autocomplete="current-password" required />
+      <button class="auth-btn" type="submit">Buka Laporan</button>
+      <div id="authErr" class="auth-err"></div>
+    </form>
+  </div>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="tt-logo-box" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2 6.34 6.34 0 0 0 9.49 21.5a6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z"/>
+          </svg>
+        </div>
+        <div style="flex:1;">
+          <div class="title-row">
+            <h1>MONITOR VIRAL TIKTOK</h1>
+            <span class="tag-filter">30 Video Terbaru / Akun • Delta 1 Jam</span>
+          </div>
+          <p class="brand-sub">Deteksi Video TikTok Naik Daun Berbasis Baseline 30 Video &amp; Kenaikan Per Jam</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="pill-live"><span class="dot"></span> LIVE</span>
+        <button id="refreshBtn" class="btn-refresh" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          Refresh Data
+        </button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Total Video Dipantau</div>
+        <div class="card-val" id="cardTotal">-</div>
+        <div class="card-sub" id="cardAccounts">-</div>
+      </div>
+      <div class="card card-featured">
+        <div class="card-label">Video Paling Panas Saat Ini</div>
+        <div class="card-val tt-gradient-text" id="cardTopViral">-</div>
+        <div class="card-sub" id="cardTopUser">-</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Kenaikan Tercepat (Delta 1 Jam)</div>
+        <div class="card-val" id="cardTopDelta">-</div>
+        <div class="card-sub" id="cardTopDeltaUser">-</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Pembaruan Data Terakhir</div>
+        <div class="card-val" id="cardSyncTime">-</div>
+        <div class="card-sub" id="cardSourceSub">Pembaruan Setiap 1 Jam</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="controls-group">
+        <div class="search-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Cari username atau kata di caption..." />
+        </div>
+        <select id="accountFilter">
+          <option value="ALL">Semua Akun</option>
+        </select>
+        <select id="sortSelect">
+          <option value="viral">Urutkan: Skor Viral Tertinggi</option>
+          <option value="delta">Urutkan: Delta 1 Jam Tercepat</option>
+          <option value="outlier">Urutkan: Outlier vs 30 Video</option>
+          <option value="views">Urutkan: Views Terbanyak</option>
+          <option value="likes">Urutkan: Likes Terbanyak</option>
+          <option value="shares">Urutkan: Shares Terbanyak</option>
+          <option value="newest">Urutkan: Usia Video Termuda</option>
+        </select>
+      </div>
+      <div class="count-info" id="rowCountInfo">0 video</div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align:center;">#</th>
+              <th>USERNAME</th>
+              <th>VIRALITAS</th>
+              <th style="text-align:center;">DELTA 1 JAM</th>
+              <th style="text-align:center;">VS 30 VIDEO</th>
+              <th>VIDEO</th>
+              <th>THUMBNAIL</th>
+              <th>CAPTION</th>
+              <th>USIA VIDEO</th>
+              <th>VIEWS</th>
+              <th>LIKES</th>
+              <th>KOMENTAR</th>
+              <th>SHARES</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="13" class="state-box">Sedang memuat data pemantauan TikTok...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="footer-note">
+        <span>*Outlier dihitung terhadap median performa 30 video terbaru akun tersebut.</span>
+        <span id="footerRight">Public Read-Only View • GitHub Pages</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Jika diisi URL Web App Google Apps Script, halaman membaca dari Google Sheets.
+    // Jika dibiarkan 'TEMPEL_URL_WEB_APP_APPS_SCRIPT_DI_SINI', halaman membaca langsung ./data.json statis.
+    const WEBAPP_URL = 'TEMPEL_URL_WEB_APP_APPS_SCRIPT_DI_SINI';
+    const PASS_KEY = 'tt_monitor_web_pass';
+
+    let allRows = [];
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function parseMetric(raw) {
+      if (raw === null || raw === undefined) return 0;
+      const s = String(raw).trim().toLowerCase().replace(/x$/i, '').replace(/\/jam$/i, '');
+      const m = s.match(/([\d.,]+)\s*(rb|jt|k|m|b)?/);
+      if (!m) return 0;
+      let numStr = m[1];
+      const suf = m[2] || '';
+      if (suf) {
+        numStr = numStr.replace(/,/g, '.');
+        const val = parseFloat(numStr) || 0;
+        if (suf === 'k' || suf === 'rb') return val * 1000;
+        if (suf === 'm' || suf === 'jt') return val * 1000000;
+        if (suf === 'b') return val * 1000000000;
+        return val;
+      }
+      return parseFloat(numStr.replace(/,/g, '.')) || 0;
+    }
+
+    function parseAgeMinutes(raw) {
+      const s = String(raw || '');
+      const d = s.match(/(\d+)\s*hari/i);
+      const h = s.match(/(\d+)\s*jam/i);
+      const m = s.match(/(\d+)\s*menit/i);
+      if (!d && !h && !m) return 9999999;
+      return (d ? Number(d[1]) * 1440 : 0) + (h ? Number(h[1]) * 60 : 0) + (m ? Number(m[1]) : 0);
+    }
+
+    function extractLastUpdateClock(bannerText) {
+      const s = String(bannerText || '').trim();
+      const m = s.match(/(\d{1,2}[.:]\d{2}\s*WIB)/i);
+      if (m) return m[1];
+      return new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+    }
+
+    function safeTikTokUrl(url) {
+      const u = String(url || '').trim();
+      return /^https:\/\/(www\.|vm\.|vt\.)?tiktok\.com\//i.test(u) ? u : '#';
+    }
+
+    function safeThumbUrl(url) {
+      const u = String(url || '').trim();
+      return (u.startsWith('https://') || u.startsWith('http://')) ? u : '';
+    }
+
+    function populateAccounts(rows) {
+      const sel = document.getElementById('accountFilter');
+      const prev = sel.value;
+      const users = Array.from(new Set(rows.map((r) => r.USERNAME).filter(Boolean))).sort();
+      sel.innerHTML = '<option value="ALL">Semua Akun (' + users.length + ')</option>' +
+        users.map((u) => `<option value="${esc(u)}">@${esc(u)}</option>`).join('');
+      if (users.includes(prev)) sel.value = prev;
+    }
+
+    function updateCards(rows) {
+      if (!rows || rows.length === 0) {
+        document.getElementById('cardTotal').textContent = '0 Video';
+        document.getElementById('cardAccounts').textContent = 'Diambil dari 0 akun';
+        document.getElementById('cardTopViral').textContent = '-';
+        document.getElementById('cardTopUser').textContent = '-';
+        document.getElementById('cardTopDelta').textContent = '-';
+        document.getElementById('cardTopDeltaUser').textContent = '-';
+        return;
+      }
+
+      const accCount = new Set(rows.map((r) => r.USERNAME).filter(Boolean)).size;
+      const topViral = [...rows].sort((a, b) => parseMetric(b.VIRAL) - parseMetric(a.VIRAL))[0];
+      const topDelta = [...rows].sort((a, b) => parseMetric(b.VPH_DELTA) - parseMetric(a.VPH_DELTA))[0];
+
+      document.getElementById('cardTotal').textContent = rows.length + ' Video';
+      document.getElementById('cardAccounts').textContent = 'Dari ' + accCount + ' akun target';
+      document.getElementById('cardTopViral').textContent = '@' + topViral.USERNAME;
+      document.getElementById('cardTopUser').textContent =
+        `Skor ${topViral.VIRAL} • ${topViral.VIEWS || '0'} views • ${topViral.OUTLIER_30V || '-'}`;
+
+      const hasDelta = parseMetric(topDelta.VPH_DELTA) > 0;
+      document.getElementById('cardTopDelta').textContent = hasDelta ? topDelta.VPH_DELTA : 'Menunggu siklus #2';
+      document.getElementById('cardTopDeltaUser').textContent = hasDelta
+        ? `@${topDelta.USERNAME} • ${topDelta.USIA_VIDEO || '-'}`
+        : 'Delta aktif setelah 2x scrape per jam';
+    }
+
+    function getTierClass(idx) {
+      if (idx < 2) return 'tier-1';
+      if (idx < 5) return 'tier-2';
+      return 'tier-3';
+    }
+
+    function buildTop10Map(rows) {
+      const sorted = [...rows].sort((a, b) => parseMetric(b.VIRAL) - parseMetric(a.VIRAL));
+      const map = new Map();
+      for (let i = 0; i < sorted.length && i < 10; i++) {
+        const key = sorted[i].URL_VIDEO || (sorted[i].USERNAME + '#' + i);
+        if (!map.has(key)) map.set(key, i + 1);
+      }
+      return map;
+    }
+
+    function renderFireIcon(topRank) {
+      if (!topRank || topRank < 1 || topRank > 10) return '';
+      return `<span class="fire-badge" title="Top #${topRank} Viralitas">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="flame-outer" d="M18.6 3.2C18.6 3.2 21.8 8.3 20.6 12.8C22.4 11.4 23.6 9.3 24.1 7.2C27.9 10.6 30.2 15.6 29.8 20.7C29.4 26.8 24.5 31.8 18 31.8C11.4 31.8 6.4 26.7 6.4 20.2C6.4 15.8 8.6 12.1 11.3 9.2C11.1 11.4 11.9 13.1 13.1 14.1C12.8 9.6 15.1 5.7 18.6 3.2Z" fill="#FE2C55"/>
+          <path class="flame-mid" d="M18.2 10.5C18.2 10.5 20.9 14.3 20.3 17.5C21.6 16.5 22.6 15.1 23.1 13.6C25.3 16.1 26.2 19.3 25.6 22.6C24.8 26.8 21.8 29.8 18 29.8C13.9 29.8 10.5 26.4 10.5 22.1C10.5 18.7 12.4 15.9 14.5 13.8C14.6 15.4 15.3 16.7 16.2 17.4C15.9 14.6 16.8 12.2 18.2 10.5Z" fill="#FF6B00"/>
+          <path d="M18.1 17.4C19.8 19.8 22.2 22.1 22.1 25.1C22 27.6 20.2 29.5 18 29.5C15.7 29.5 14 27.6 14 25.2C14 22.3 16.2 19.7 18.1 17.4Z" fill="#FFE600"/>
+        </svg>
+      </span>`;
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const acc = document.getElementById('accountFilter').value;
+      const sortBy = document.getElementById('sortSelect').value;
+      const top10Map = buildTop10Map(allRows);
+
+      let filtered = allRows.filter((r) => {
+        if (acc !== 'ALL' && r.USERNAME !== acc) return false;
+        if (q) {
+          const hay = `${r.USERNAME} ${r.CAPTION}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === 'delta') return parseMetric(b.VPH_DELTA) - parseMetric(a.VPH_DELTA);
+        if (sortBy === 'outlier') return parseMetric(b.OUTLIER_30V) - parseMetric(a.OUTLIER_30V);
+        if (sortBy === 'views') return parseMetric(b.VIEWS) - parseMetric(a.VIEWS);
+        if (sortBy === 'likes') return parseMetric(b.LIKES) - parseMetric(a.LIKES);
+        if (sortBy === 'shares') return parseMetric(b.SHARES) - parseMetric(a.SHARES);
+        if (sortBy === 'newest') return parseAgeMinutes(a.USIA_VIDEO) - parseAgeMinutes(b.USIA_VIDEO);
+        return parseMetric(b.VIRAL) - parseMetric(a.VIRAL);
+      });
+
+      document.getElementById('rowCountInfo').textContent = `Menampilkan ${filtered.length} dari ${allRows.length} video`;
+
+      const tbody = document.getElementById('tableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="13" class="state-box">Tidak ada video yang sesuai dengan filter.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, idx) => {
+        const href = safeTikTokUrl(r.URL_VIDEO);
+        const thumbHref = safeThumbUrl(r.JUDUL_THUMBNAIL);
+        const thumbCell = thumbHref
+          ? `<a class="thumb-btn" href="${esc(thumbHref)}" target="_blank" rel="noopener noreferrer">Cover ↗</a>`
+          : `<span style="color:#94a3b8;font-size:12px;">-</span>`;
+
+        const rawDelta = String(r.VPH_DELTA || '-').trim() || '-';
+        const deltaHtml = rawDelta.startsWith('+')
+          ? `<span class="delta-pos">${esc(rawDelta)}</span>`
+          : `<span class="delta-flat">${esc(rawDelta)}</span>`;
+
+        const outlierRaw = String(r.OUTLIER_30V || '-').trim();
+        const outlierHtml = parseMetric(outlierRaw) >= 2.0
+          ? `<span class="outlier-hot">${esc(outlierRaw)}</span>`
+          : `<span class="outlier-norm">${esc(outlierRaw)}</span>`;
+
+        const tier = getTierClass(idx);
+        const topRank = top10Map.get(r.URL_VIDEO) || 0;
+        const fireHtml = renderFireIcon(topRank);
+        const enterAttr = idx < 15 ? `class="row-enter" style="animation-delay:${idx * 20}ms"` : '';
+
+        return `
+          <tr ${enterAttr}>
+            <td class="rank-num">${idx + 1}</td>
+            <td>
+              <div class="user-name">@${esc(r.USERNAME)}</div>
+              <div class="fol-sub">${esc(r.FOLLOWERS || '-')} followers</div>
+            </td>
+            <td>
+              <div class="viral-cell">
+                <span class="viral-badge ${tier}">${esc(r.VIRAL || '-')}</span>
+                ${fireHtml}
+              </div>
+            </td>
+            <td class="num-cell" style="text-align:center;">${deltaHtml}</td>
+            <td style="text-align:center;">${outlierHtml}</td>
+            <td><a class="link-btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Buka Video ↗</a></td>
+            <td>${thumbCell}</td>
+            <td><div class="caption-cell" title="${esc(r.CAPTION)}">${esc(r.CAPTION || '-')}</div></td>
+            <td class="nowrap">${esc(r.USIA_VIDEO || '-')}</td>
+            <td class="num-cell">${esc(r.VIEWS || '0')}</td>
+            <td class="num-cell">${esc(r.LIKES || '0')}</td>
+            <td class="num-cell">${esc(r.KOMENTAR || '0')}</td>
+            <td class="num-cell">${esc(r.SHARES || '0')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function showAuthGate(errMsg) {
+      const overlay = document.getElementById('authOverlay');
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.getElementById('authErr').textContent = errMsg || '';
+      document.getElementById('authInput').focus();
+    }
+
+    function hideAuthGate() {
+      const overlay = document.getElementById('authOverlay');
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.getElementById('authErr').textContent = '';
+    }
+
+    function isWebAppConfigured() {
+      return WEBAPP_URL.startsWith('https://script.google.com/') && !WEBAPP_URL.includes('TEMPEL_URL');
+    }
+
+    async function loadData(explicitPass) {
+      const btn = document.getElementById('refreshBtn');
+      btn.disabled = true;
+      const savedPass = explicitPass !== undefined ? explicitPass : (sessionStorage.getItem(PASS_KEY) || '');
+      const useSheet = isWebAppConfigured();
+
+      try {
+        const url = useSheet
+          ? `${WEBAPP_URL}?mode=performance` + (savedPass ? `&pass=${encodeURIComponent(savedPass)}` : '') + `&_=${Date.now()}`
+          : `./data.json?_=${Date.now()}`;
+
+        const res = await fetch(url, { redirect: 'follow' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        if (data && data.locked) {
+          sessionStorage.removeItem(PASS_KEY);
+          showAuthGate(savedPass ? (data.error || 'Password salah') : '');
+          return;
+        }
+
+        if (!data || !data.ok) throw new Error(data?.error || 'Format data tidak valid');
+
+        if (savedPass) sessionStorage.setItem(PASS_KEY, savedPass);
+        hideAuthGate();
+
+        allRows = Array.isArray(data.rows) ? data.rows : [];
+        document.getElementById('cardSyncTime').textContent = extractLastUpdateClock(data.lastCollectedText);
+        document.getElementById('cardSourceSub').textContent = useSheet
+          ? 'Sumber: Google Sheets • Update 1 Jam'
+          : 'Sumber: JSON Statis • Update 1 Jam';
+
+        populateAccounts(allRows);
+        updateCards(allRows);
+        renderTable();
+      } catch (err) {
+        document.getElementById('tableBody').innerHTML =
+          `<tr><td colspan="13" class="state-box">Gagal memuat data: ${esc(err.message || err)}.<br><small>Pastikan data.json tersedia atau WEBAPP_URL di index.html sudah diisi.</small></td></tr>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('authForm').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const p = document.getElementById('authInput').value;
+      if (p) loadData(p);
+    });
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+    document.getElementById('accountFilter').addEventListener('change', renderTable);
+    document.getElementById('sortSelect').addEventListener('change', renderTable);
+    document.getElementById('refreshBtn').addEventListener('click', () => loadData());
+
+    loadData();
+    setInterval(() => loadData(), 3600000);
+  </script>
+</body>
+</html>
