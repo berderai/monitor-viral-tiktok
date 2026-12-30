@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MONITOR VIRAL TIKTOK — Top 10 VPH per Akun &amp; Delta 1 Jam</title>
+  <title>MONITOR VIRAL TIKTOK — Top 10 VPH per Akun &amp; DELTA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -86,6 +86,14 @@
       letter-spacing: 0.5px;
       line-height: 1.1;
       color: #0f172a;
+    }
+    .designer-credit {
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      color: #334155;
+      opacity: 0.85;
+      white-space: nowrap;
     }
     .tag-filter {
       display: inline-block;
@@ -480,7 +488,8 @@
         <div style="flex:1;">
           <div class="title-row">
             <h1>MONITOR VIRAL TIKTOK</h1>
-            <span class="tag-filter">Top 10 VPH / Akun (dari 30 Video) • Delta 1 Jam</span>
+            <span class="designer-credit">didisain oleh Krisna</span>
+            <span class="tag-filter">Top 10 VPH / Akun (dari 30 Video) • DELTA</span>
           </div>
           <p class="brand-sub">Memindai 30 Video Terbaru per Akun lalu Mengambil 10 Performa VPH Terbaik</p>
         </div>
@@ -509,7 +518,7 @@
         <div class="card-sub" id="cardTopUser">-</div>
       </div>
       <div class="card">
-        <div class="card-label">Kenaikan Tercepat (Delta 1 Jam)</div>
+        <div class="card-label">Kenaikan Tercepat (DELTA)</div>
         <div class="card-val" id="cardTopDelta">-</div>
         <div class="card-sub" id="cardTopDeltaUser">-</div>
       </div>
@@ -534,7 +543,7 @@
         </select>
         <select id="sortSelect">
           <option value="vph">Urutkan: Viralitas (VPH) Tertinggi</option>
-          <option value="delta">Urutkan: Delta 1 Jam Tercepat</option>
+          <option value="delta">Urutkan: DELTA Tercepat</option>
           <option value="views">Urutkan: Views Terbanyak</option>
           <option value="likes">Urutkan: Likes Terbanyak</option>
           <option value="shares">Urutkan: Shares Terbanyak</option>
@@ -552,7 +561,7 @@
               <th style="text-align:center;">#</th>
               <th>USERNAME</th>
               <th>VIRALITAS</th>
-              <th style="text-align:center;">DELTA 1 JAM</th>
+              <th style="text-align:center;">DELTA</th>
               <th>VIDEO</th>
               <th>THUMBNAIL</th>
               <th>CAPTION</th>
@@ -633,6 +642,23 @@
       return (u.startsWith('https://') || u.startsWith('http://')) ? u : '';
     }
 
+    function formatDeltaDisplay(raw) {
+      const s = String(raw || '').trim();
+      if (!s || s === '-') return '-';
+      const cleaned = s.replace(/\/jam$/i, '').trim();
+      if (cleaned === '0') return '0';
+      const num = parseMetric(cleaned);
+      if (num <= 0) return cleaned;
+      if (num >= 1000000) {
+        const m = (num / 1000000).toFixed(1).replace(/\.0$/, '');
+        return '+' + m + 'M';
+      }
+      if (num >= 1000) {
+        return '+' + Math.round(num / 1000) + 'K';
+      }
+      return '+' + Math.round(num);
+    }
+
     function populateAccounts(rows) {
       const sel = document.getElementById('accountFilter');
       const prev = sel.value;
@@ -664,10 +690,10 @@
         `VPH ${topViral.VPH || '-'} • ${topViral.VIEWS || '0'} views`;
 
       const hasDelta = parseMetric(topDelta.VPH_DELTA) > 0;
-      document.getElementById('cardTopDelta').textContent = hasDelta ? topDelta.VPH_DELTA : 'Menunggu siklus #2';
+      document.getElementById('cardTopDelta').textContent = hasDelta ? formatDeltaDisplay(topDelta.VPH_DELTA) : 'Menunggu siklus #2';
       document.getElementById('cardTopDeltaUser').textContent = hasDelta
         ? `@${topDelta.USERNAME} • ${topDelta.USIA_VIDEO || '-'}`
-        : 'Delta aktif setelah 2x scrape per jam';
+        : 'DELTA aktif setelah 2x scrape per jam';
     }
 
     function getTierClass(idx) {
@@ -736,7 +762,7 @@
           ? `<a class="thumb-btn" href="${esc(thumbHref)}" target="_blank" rel="noopener noreferrer">Cover ↗</a>`
           : `<span style="color:#94a3b8;font-size:12px;">-</span>`;
 
-        const rawDelta = String(r.VPH_DELTA || '-').trim() || '-';
+        const rawDelta = formatDeltaDisplay(r.VPH_DELTA);
         const deltaHtml = rawDelta.startsWith('+')
           ? `<span class="delta-pos">${esc(rawDelta)}</span>`
           : `<span class="delta-flat">${esc(rawDelta)}</span>`;
