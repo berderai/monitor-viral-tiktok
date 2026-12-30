@@ -642,7 +642,7 @@
       return (u.startsWith('https://') || u.startsWith('http://')) ? u : '';
     }
 
-    function formatDeltaDisplay(raw) {
+    function formatPlusCompact(raw) {
       const s = String(raw || '').trim();
       if (!s || s === '-') return '-';
       const cleaned = s.replace(/\/jam$/i, '').trim();
@@ -687,10 +687,10 @@
       document.getElementById('cardAccounts').textContent = 'Dari ' + accCount + ' akun target';
       document.getElementById('cardTopViral').textContent = '@' + topViral.USERNAME;
       document.getElementById('cardTopUser').textContent =
-        `VPH ${topViral.VPH || '-'} • ${topViral.VIEWS || '0'} views`;
+        `Viralitas ${formatPlusCompact(topViral.VPH)} • ${topViral.VIEWS || '0'} views`;
 
       const hasDelta = parseMetric(topDelta.VPH_DELTA) > 0;
-      document.getElementById('cardTopDelta').textContent = hasDelta ? formatDeltaDisplay(topDelta.VPH_DELTA) : 'Menunggu siklus #2';
+      document.getElementById('cardTopDelta').textContent = hasDelta ? formatPlusCompact(topDelta.VPH_DELTA) : 'Menunggu siklus #2';
       document.getElementById('cardTopDeltaUser').textContent = hasDelta
         ? `@${topDelta.USERNAME} • ${topDelta.USIA_VIDEO || '-'}`
         : 'DELTA aktif setelah 2x scrape per jam';
@@ -762,7 +762,8 @@
           ? `<a class="thumb-btn" href="${esc(thumbHref)}" target="_blank" rel="noopener noreferrer">Cover ↗</a>`
           : `<span style="color:#94a3b8;font-size:12px;">-</span>`;
 
-        const rawDelta = formatDeltaDisplay(r.VPH_DELTA);
+        const vphDisplay = formatPlusCompact(r.VPH);
+        const rawDelta = formatPlusCompact(r.VPH_DELTA);
         const deltaHtml = rawDelta.startsWith('+')
           ? `<span class="delta-pos">${esc(rawDelta)}</span>`
           : `<span class="delta-flat">${esc(rawDelta)}</span>`;
@@ -781,7 +782,7 @@
             </td>
             <td>
               <div class="viral-cell">
-                <span class="viral-badge ${tier}">${esc(r.VPH || '-')}</span>
+                <span class="viral-badge ${tier}">${esc(vphDisplay)}</span>
                 ${fireHtml}
               </div>
             </td>
